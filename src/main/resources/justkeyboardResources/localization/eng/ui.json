@@ -1,0 +1,12 @@
+{
+  "justkeyboard:Config": {
+    "TEXT_DICT": {
+      "keybind_section": "Keyboard Shortcuts",
+      "play_key": "Play card key",
+      "end_turn_key": "End turn key",
+      "press_key": "Press a key...",
+      "key_conflict": "Key conflict",
+      "keybind_hint": "Click a key field, then press a new key. Esc cancels."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "modid": "justkeyboard",
+  "name": "按键出牌",
+  "author_list": ["xunxun+deepseek"],
+  "description": "鼠标放在需要出的牌上，按一下快捷键就出牌/结束回合。",
+  "dependencies": ["basemod"],
+  "version": "0.1.1",
+  "sts_version": "06-2-2025"
+}

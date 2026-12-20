@@ -1,0 +1,12 @@
+{
+  "justkeyboard:Config": {
+    "TEXT_DICT": {
+      "keybind_section": "键盘快捷键",
+      "play_key": "出牌键",
+      "end_turn_key": "结束回合键",
+      "press_key": "请按键…",
+      "key_conflict": "键位冲突",
+      "keybind_hint": "点击键位后按新键，Esc 取消"
+    }
+  }
+}
