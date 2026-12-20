@@ -51,7 +51,7 @@ public class ClickCardPatch {
             ArrayList<AbstractMonster> availableMonsters = getAvailableMonsters();
             logger.info("怪物: {}", availableMonsters);
 
-            if (canAutoPlay(clickedCard, availableMonsters, hotkeyTriggered)) {
+            if (canAutoPlay(clickedCard, availableMonsters)) {
                 playCard(__instance, getTargetMonster(clickedCard, availableMonsters));
             } else if (hotkeyTriggered) {
                 // 数字键仅选中但不自动出牌：保持选中，交由原生鼠标/键盘操作
@@ -70,13 +70,16 @@ public class ClickCardPatch {
         return availableMonsters;
     }
 
-    static boolean canAutoPlay(AbstractCard card, ArrayList<AbstractMonster> monsters, boolean keyboard) {
+    static boolean canAutoPlay(AbstractCard card, ArrayList<AbstractMonster> monsters) {
         if (needsTarget(card) && monsters.isEmpty()) {
             return false;
         }
 
         switch (card.target) {
             case ENEMY:
+            case SELF_AND_ENEMY:
+                // 需要选择敌人的牌只有在仅有一个敌人时才自动选目标；
+                // 多个敌人时交给玩家在游戏内手动选择。
                 return monsters.size() == 1;
             case ALL_ENEMY:
                 return true;
@@ -84,8 +87,6 @@ public class ClickCardPatch {
                 return true;
             case NONE:
                 return true;
-            case SELF_AND_ENEMY:
-                return !keyboard || monsters.size() == 1;
             default:
                 return false;
         }
